@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Text zu MP3</title>
+  <meta name="theme-color" content="#1f6feb">
+  <meta name="description" content="Text in eine MP3 umwandeln – direkt auf dem Handy, mit einstellbarer Geschwindigkeit.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Text zu MP3">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Text zu MP3</h1>
+      <p class="sub">Text eingeben, Tempo wählen, MP3 speichern. Alles läuft auf deinem Handy, der Text wird nirgendwohin geschickt.</p>
+    </header>
+
+    <section class="card">
+      <div class="row between">
+        <label for="text" class="label">Text</label>
+        <div class="row gap">
+          <button type="button" id="paste" class="link">Einfügen</button>
+          <label class="link" for="file">Datei&nbsp;öffnen</label>
+          <input type="file" id="file" accept=".txt,.md,text/plain" hidden>
+          <button type="button" id="clear" class="link">Leeren</button>
+        </div>
+      </div>
+      <textarea id="text" rows="9" placeholder="Hier den Text eingeben oder einfügen …"></textarea>
+      <div class="hint" id="count">0 Zeichen</div>
+    </section>
+
+    <section class="card">
+      <label for="voice" class="label">Stimme</label>
+      <select id="voice"></select>
+      <div class="hint" id="voiceHint"></div>
+
+      <div class="row between top-gap">
+        <label for="speed" class="label">Geschwindigkeit</label>
+        <output id="speedOut" class="speed">1,0×</output>
+      </div>
+      <input type="range" id="speed" min="0.5" max="3" step="0.05" value="1">
+      <div class="chips" id="chips">
+        <button type="button" data-speed="0.75">0,75×</button>
+        <button type="button" data-speed="1">1×</button>
+        <button type="button" data-speed="1.5">1,5×</button>
+        <button type="button" data-speed="2">2×</button>
+        <button type="button" data-speed="2.5">2,5×</button>
+        <button type="button" data-speed="3">3×</button>
+      </div>
+    </section>
+
+    <button type="button" id="go" class="primary">MP3 erstellen</button>
+
+    <section class="card" id="progressCard" hidden>
+      <div class="row between">
+        <span id="status">Bitte warten …</span>
+        <button type="button" id="cancel" class="link">Abbrechen</button>
+      </div>
+      <progress id="bar" max="1" value="0"></progress>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <div class="label">Fertig <span id="duration" class="hint"></span></div>
+      <audio id="player" controls preload="auto"></audio>
+      <div class="row gap stretch">
+        <a id="download" class="button" download="text.mp3">Herunterladen</a>
+        <button type="button" id="share" class="button" hidden>Teilen</button>
+      </div>
+    </section>
+
+    <p class="error" id="error" hidden></p>
+
+    <footer>
+      Beim ersten Mal wird die gewählte Stimme einmalig heruntergeladen (ca. 20 bis 110&nbsp;MB, am besten im WLAN), danach geht es auch offline.
+      Stimmen: <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a>.
+      Tipp: über das Browser-Menü „Zum Startbildschirm hinzufügen“, dann ist es wie eine App.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
